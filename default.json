@@ -1,39 +1,39 @@
 {
- "date": "2026-12-02",
+ "date": "2026-12-03",
  "runs": 50000,
  "anchor": 50,
- "contested": 10.3,
+ "contested": 10.9,
  "unresolved": 0,
  "ballots": {
-  "1": 89.7,
-  "2": 5.5,
-  "3": 2,
+  "1": 89.1,
+  "2": 5.7,
+  "3": 2.1,
   "4": 0.6,
-  "plurality": 2.1
+  "plurality": 2.4
  },
  "frontrunner": {
   "id": "aoc",
-  "share": 30.4
+  "share": 31.5
  },
  "two_way": null,
  "first": {
-  "newsom": 21.8,
-  "aoc": 30.4,
-  "harris": 4.9,
+  "newsom": 20.9,
+  "aoc": 31.5,
+  "harris": 4.7,
   "sanders": 0.7,
-  "ossoff": 16.8,
-  "shapiro": 3.2,
-  "pete": 5,
+  "ossoff": 17,
+  "shapiro": 3.5,
+  "pete": 4.9,
   "pritzker": 0.4,
-  "khanna": 5.1,
-  "kelly": 0.9,
-  "beshear": 1.2,
+  "khanna": 4.7,
+  "kelly": 0.8,
+  "beshear": 1.1,
   "rahm": 0,
   "whitmer": 0,
-  "moore": 0.4,
+  "moore": 0.3,
   "warnock": 1.8,
-  "talarico": 0.5,
-  "elsayed": 3.8,
+  "talarico": 0.3,
+  "elsayed": 3.9,
   "stewart": 0.2,
   "fain": 0.2,
   "walz": 0,
@@ -41,32 +41,32 @@
   "gallego": 0,
   "slotkin": 0,
   "vanhollen": 0,
-  "other": 2.6
+  "other": 2.8
  },
  "range": {
   "newsom": [
-   11,
-   33.9
+   9.9,
+   34
   ],
   "aoc": [
-   19.5,
-   41.5
+   20.4,
+   43.5
   ],
   "harris": [
    1.7,
-   9.1
+   8.2
   ],
   "sanders": [
-   0.4,
-   1.2
+   0.5,
+   1.1
   ],
   "ossoff": [
-   9.1,
-   24.9
+   10.3,
+   24.6
   ],
   "shapiro": [
-   1.7,
-   5.1
+   1.8,
+   6
   ],
   "pete": [
    1.8,
@@ -77,16 +77,16 @@
    0.6
   ],
   "khanna": [
-   3.1,
-   7.6
+   3.2,
+   6.6
   ],
   "kelly": [
-   0.4,
-   1.5
+   0.5,
+   1.3
   ],
   "beshear": [
-   0.5,
-   2.2
+   0.4,
+   2.3
   ],
   "rahm": [
    0,
@@ -97,28 +97,28 @@
    0
   ],
   "moore": [
-   0.3,
-   0.4
+   0.2,
+   0.7
   ],
   "warnock": [
    0.7,
    3.2
   ],
   "talarico": [
-   0.3,
-   1.1
+   0.2,
+   0.6
   ],
   "elsayed": [
-   1.7,
-   6.2
+   1.8,
+   6.9
   ],
   "stewart": [
-   0.2,
-   0.4
+   0.1,
+   0.2
   ],
   "fain": [
-   0.1,
-   0.5
+   0.2,
+   0.3
   ],
   "walz": [
    0,
@@ -126,7 +126,7 @@
   ],
   "booker": [
    0.1,
-   0.5
+   0.3
   ],
   "gallego": [
    0,
@@ -142,51 +142,51 @@
   ],
   "other": [
    0.7,
-   4.5
+   5.2
   ]
  },
  "dist": {
   "newsom": {
-   "p10": 11,
-   "p25": 14.7,
-   "p50": 21.1,
-   "p75": 27.5,
-   "p90": 33.9
+   "p10": 9.9,
+   "p25": 13.6,
+   "p50": 20.1,
+   "p75": 26.5,
+   "p90": 34
   },
   "aoc": {
-   "p10": 19.5,
-   "p25": 23.9,
-   "p50": 30.9,
-   "p75": 36.2,
-   "p90": 41.5
+   "p10": 20.4,
+   "p25": 24.8,
+   "p50": 31.1,
+   "p75": 38.2,
+   "p90": 43.5
   },
   "harris": {
    "p10": 1.7,
    "p25": 2.5,
-   "p50": 4.2,
-   "p75": 6.6,
-   "p90": 9.1
+   "p50": 4.1,
+   "p75": 5.8,
+   "p90": 8.2
   },
   "sanders": {
-   "p10": 0.4,
-   "p25": 0.4,
-   "p50": 0.4,
+   "p10": 0.5,
+   "p25": 0.5,
+   "p50": 0.8,
    "p75": 0.8,
-   "p90": 1.2
+   "p90": 1.1
   },
   "ossoff": {
-   "p10": 9.1,
-   "p25": 11.7,
-   "p50": 16.1,
-   "p75": 20.5,
-   "p90": 24.9
+   "p10": 10.3,
+   "p25": 12.8,
+   "p50": 16.2,
+   "p75": 20.4,
+   "p90": 24.6
   },
   "shapiro": {
-   "p10": 1.7,
-   "p25": 1.7,
-   "p50": 3,
-   "p75": 3.7,
-   "p90": 5.1
+   "p10": 1.8,
+   "p25": 2.5,
+   "p50": 3.2,
+   "p75": 4.6,
+   "p90": 6
   },
   "pete": {
    "p10": 1.8,
@@ -203,25 +203,25 @@
    "p90": 0.6
   },
   "khanna": {
-   "p10": 3.1,
-   "p25": 3.8,
-   "p50": 5,
-   "p75": 6.3,
-   "p90": 7.6
+   "p10": 3.2,
+   "p25": 3.7,
+   "p50": 4.3,
+   "p75": 5.5,
+   "p90": 6.6
   },
   "kelly": {
-   "p10": 0.4,
-   "p25": 0.4,
-   "p50": 0.9,
-   "p75": 0.9,
-   "p90": 1.5
-  },
-  "beshear": {
    "p10": 0.5,
    "p25": 0.5,
-   "p50": 1.1,
+   "p50": 0.9,
+   "p75": 0.9,
+   "p90": 1.3
+  },
+  "beshear": {
+   "p10": 0.4,
+   "p25": 0.4,
+   "p50": 1,
    "p75": 1.6,
-   "p90": 2.2
+   "p90": 2.3
   },
   "rahm": {
    "p10": 0,
@@ -238,46 +238,46 @@
    "p90": 0
   },
   "moore": {
-   "p10": 0.3,
-   "p25": 0.3,
-   "p50": 0.3,
-   "p75": 0.4,
-   "p90": 0.4
+   "p10": 0.2,
+   "p25": 0.2,
+   "p50": 0.2,
+   "p75": 0.7,
+   "p90": 0.7
   },
   "warnock": {
    "p10": 0.7,
    "p25": 1.3,
    "p50": 1.3,
-   "p75": 2.6,
+   "p75": 2.1,
    "p90": 3.2
   },
   "talarico": {
-   "p10": 0.3,
-   "p25": 0.3,
-   "p50": 0.3,
-   "p75": 0.7,
-   "p90": 1.1
-  },
-  "elsayed": {
-   "p10": 1.7,
-   "p25": 2.5,
-   "p50": 3.2,
-   "p75": 4.7,
-   "p90": 6.2
-  },
-  "stewart": {
    "p10": 0.2,
    "p25": 0.2,
    "p50": 0.2,
-   "p75": 0.2,
-   "p90": 0.4
+   "p75": 0.6,
+   "p90": 0.6
   },
-  "fain": {
+  "elsayed": {
+   "p10": 1.8,
+   "p25": 2.5,
+   "p50": 3.6,
+   "p75": 4.7,
+   "p90": 6.9
+  },
+  "stewart": {
    "p10": 0.1,
    "p25": 0.1,
    "p50": 0.1,
    "p75": 0.1,
-   "p90": 0.5
+   "p90": 0.2
+  },
+  "fain": {
+   "p10": 0.2,
+   "p25": 0.2,
+   "p50": 0.2,
+   "p75": 0.2,
+   "p90": 0.3
   },
   "walz": {
    "p10": 0,
@@ -291,7 +291,7 @@
    "p25": 0.1,
    "p50": 0.1,
    "p75": 0.1,
-   "p90": 0.5
+   "p90": 0.3
   },
   "gallego": {
    "p10": 0,
@@ -318,47 +318,47 @@
    "p10": 0.7,
    "p25": 1.4,
    "p50": 2.2,
-   "p75": 3.6,
-   "p90": 4.5
+   "p75": 3.7,
+   "p90": 5.2
   }
  },
  "draws": 500,
- "spread": 0.28949771689497716,
- "days_to_sc": 416,
+ "spread": 0.28904109589041094,
+ "days_to_sc": 415,
  "majority": {
-  "newsom": 20.5,
-  "aoc": 29.5,
-  "harris": 3.6,
-  "sanders": 0.6,
+  "newsom": 19.6,
+  "aoc": 30.5,
+  "harris": 3.3,
+  "sanders": 0.7,
   "ossoff": 14.1,
-  "shapiro": 2.4,
-  "pete": 4.1,
+  "shapiro": 2.7,
+  "pete": 3.9,
   "pritzker": 0.3,
-  "khanna": 4.5,
+  "khanna": 4.2,
   "kelly": 0.6,
-  "beshear": 0.9,
+  "beshear": 0.8,
   "rahm": 0,
   "whitmer": 0,
-  "moore": 0.3,
+  "moore": 0.2,
   "warnock": 1.3,
-  "talarico": 0.4,
+  "talarico": 0.3,
   "elsayed": 3.5,
-  "stewart": 0.2,
+  "stewart": 0.1,
   "fain": 0.2,
   "walz": 0,
   "booker": 0.1,
   "gallego": 0,
   "slotkin": 0,
   "vanhollen": 0,
-  "other": 2.6
+  "other": 2.8
  },
  "lead": {
-  "newsom": 1.3,
-  "aoc": 0.9,
+  "newsom": 1.4,
+  "aoc": 1,
   "harris": 1.4,
   "sanders": 0.1,
-  "ossoff": 2.7,
-  "shapiro": 0.7,
+  "ossoff": 3,
+  "shapiro": 0.8,
   "pete": 1,
   "pritzker": 0.1,
   "khanna": 0.5,
@@ -383,9 +383,9 @@
   "aoc",
   "newsom",
   "ossoff",
-  "khanna",
   "pete",
   "harris",
+  "khanna",
   "elsayed",
   "shapiro",
   "other",
@@ -393,9 +393,9 @@
   "beshear",
   "kelly",
   "sanders",
-  "talarico",
   "pritzker",
   "moore",
+  "talarico",
   "stewart",
   "fain",
   "booker",
@@ -407,80 +407,80 @@
   "vanhollen"
  ],
  "mkt": {
-  "newsom": 11.3,
+  "newsom": 11.4,
   "aoc": 17.6,
-  "harris": 4.4,
+  "harris": 4.5,
   "sanders": 0.3,
-  "ossoff": 22.6,
-  "shapiro": 5.5,
-  "pete": 5.8,
-  "pritzker": 2.1,
-  "khanna": 1.7,
+  "ossoff": 21.8,
+  "shapiro": 5.4,
+  "pete": 5.9,
+  "pritzker": 2.2,
+  "khanna": 1.6,
   "kelly": 2.5,
-  "beshear": 3.6,
+  "beshear": 3.4,
   "rahm": 1.8,
   "whitmer": 0.8,
   "moore": 2.4,
   "warnock": 3.6,
   "talarico": 1.3,
-  "elsayed": 1.7,
+  "elsayed": 1.8,
   "stewart": 0.3,
   "fain": 0.2,
   "walz": 0.1,
   "booker": 0.8,
-  "gallego": 0.4,
+  "gallego": 0.5,
   "slotkin": 0.5,
-  "vanhollen": 1.2,
-  "other": 7.5
+  "vanhollen": 0.9,
+  "other": 8.4
  },
  "run": {
-  "newsom": 82,
-  "aoc": 61,
-  "harris": 47,
+  "newsom": 83,
+  "aoc": 62,
+  "harris": 45,
   "sanders": 10,
-  "ossoff": 58,
-  "shapiro": 84,
+  "ossoff": 62,
+  "shapiro": 83,
   "pete": 95,
-  "pritzker": 91,
-  "khanna": 98,
+  "pritzker": 80,
+  "khanna": 94,
   "kelly": 87,
-  "beshear": 93,
-  "rahm": 94,
-  "whitmer": 27,
+  "beshear": 94,
+  "rahm": 93,
+  "whitmer": 32,
   "moore": 79,
-  "warnock": 68,
-  "talarico": 9,
+  "warnock": 67,
+  "talarico": 8,
   "elsayed": 27,
   "stewart": 7,
   "fain": 15,
   "walz": 4,
-  "booker": 80,
-  "gallego": 58,
-  "slotkin": 64,
-  "vanhollen": 38,
+  "booker": 79,
+  "gallego": 60,
+  "slotkin": 58,
+  "vanhollen": 37,
   "other": 100
  },
  "gap": {
-  "newsom": 1.8,
-  "aoc": -5.3,
-  "harris": 15.6,
-  "sanders": 1,
-  "ossoff": -11.6,
-  "shapiro": -0.9,
-  "pete": 6.3,
-  "pritzker": 0.7,
-  "kelly": 3,
+  "newsom": 2.3,
+  "aoc": -5.5,
+  "harris": 17.1,
+  "ossoff": -10.9,
+  "shapiro": -0.8,
+  "pete": 5.4,
+  "pritzker": 0.6,
+  "khanna": -1,
+  "kelly": 2.8,
   "beshear": -0.5,
-  "moore": -1.1,
+  "whitmer": 0.6,
+  "moore": -1.2,
+  "warnock": -2.7,
+  "booker": 1.4,
+  "sanders": 1,
   "talarico": 1.3,
-  "elsayed": -0.9,
-  "booker": 1.6,
-  "khanna": -1.1,
+  "elsayed": -1,
   "rahm": -1.1,
-  "whitmer": 0.8,
-  "warnock": -2.6,
-  "gallego": -0.4,
-  "vanhollen": -0.2
+  "gallego": -0.5,
+  "vanhollen": 0.1
  },
  "resolved": [
   {
