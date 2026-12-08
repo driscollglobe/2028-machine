@@ -82,7 +82,7 @@ function load(indexPath, inject) {
   const nidSetup = nidRows[0] && nidRows[1] ? 'if(typeof nameIdSetup==="function")nameIdSetup(' + nidRows.map(r => JSON.stringify(r || [])).join(',') + ');' : '';
   // Function wrapper rather than eval: the script declares top-level const.
   const factory = new Function('document', 'window', 'navigator', 'location',
-    core + '\n' + knobRules + '\n' + nidSetup + '\n' + (inject || '') + '\nreturn {CANDS:CANDS, RESOLVED:(typeof RESOLVED==="undefined"?{}:RESOLVED), BP_PRESETS:(typeof BP_PRESETS==="undefined"?{}:BP_PRESETS), HM_LEVERS:(typeof HM_LEVERS==="undefined"?[]:HM_LEVERS), HM_WATCH:(typeof HM_WATCH==="undefined"?[]:HM_WATCH), computeHeatmap:(typeof computeHeatmap==="undefined"?null:computeHeatmap), SIMRULES:(typeof SIMRULES==="undefined"?{}:SIMRULES), drawPrior:(typeof drawPrior==="undefined"?null:drawPrior), shareDist:(typeof shareDist==="undefined"?null:shareDist), correctedBlend:(typeof correctedBlend==="undefined"?null:correctedBlend), CLOCK:(typeof CLOCK==="undefined"?null:CLOCK), twoWay:(typeof twoWay==="undefined"?null:twoWay), NAMEID:(typeof NAMEID==="undefined"?null:NAMEID), nameIdSetup:(typeof nameIdSetup==="undefined"?null:nameIdSetup), nidAt:(typeof nidAt==="undefined"?null:nidAt), nidMultAt:(typeof nidMultAt==="undefined"?null:nidMultAt), monthsTo:(typeof monthsTo==="undefined"?null:monthsTo), CAL_DATES:(typeof CAL_DATES==="undefined"?null:CAL_DATES), daysToSC:(typeof daysToSC==="undefined"?null:daysToSC), longshot:(typeof longshot==="undefined"?null:longshot), simulate:simulate, cfg:cfg, mb:mb, setRng:function(r){rng=r;}};');
+    core + '\n' + knobRules + '\n' + nidSetup + '\n' + (inject || '') + '\nreturn {zeroRunIds:(typeof zeroRunIds==="undefined"?null:zeroRunIds), CANDS:CANDS, RESOLVED:(typeof RESOLVED==="undefined"?{}:RESOLVED), BP_PRESETS:(typeof BP_PRESETS==="undefined"?{}:BP_PRESETS), HM_LEVERS:(typeof HM_LEVERS==="undefined"?[]:HM_LEVERS), HM_WATCH:(typeof HM_WATCH==="undefined"?[]:HM_WATCH), computeHeatmap:(typeof computeHeatmap==="undefined"?null:computeHeatmap), SIMRULES:(typeof SIMRULES==="undefined"?{}:SIMRULES), drawPrior:(typeof drawPrior==="undefined"?null:drawPrior), shareDist:(typeof shareDist==="undefined"?null:shareDist), correctedBlend:(typeof correctedBlend==="undefined"?null:correctedBlend), CLOCK:(typeof CLOCK==="undefined"?null:CLOCK), twoWay:(typeof twoWay==="undefined"?null:twoWay), NAMEID:(typeof NAMEID==="undefined"?null:NAMEID), nameIdSetup:(typeof nameIdSetup==="undefined"?null:nameIdSetup), nidAt:(typeof nidAt==="undefined"?null:nidAt), nidMultAt:(typeof nidMultAt==="undefined"?null:nidMultAt), monthsTo:(typeof monthsTo==="undefined"?null:monthsTo), CAL_DATES:(typeof CAL_DATES==="undefined"?null:CAL_DATES), daysToSC:(typeof daysToSC==="undefined"?null:daysToSC), longshot:(typeof longshot==="undefined"?null:longshot), simulate:simulate, cfg:cfg, mb:mb, setRng:function(r){rng=r;}};');
   const sim = factory(documentStub, windowStub, {}, windowStub.location);
   sim.controls = controls;
   sim.html = html;
@@ -110,8 +110,34 @@ function applyMarkets(sim, M) {
   if (M.run && typeof M.run.aoc === 'number') sim.controls.pAoc.value = String(Math.round(M.run.aoc));
   if (M.run && typeof M.run.ossoff === 'number') sim.controls.pOssRev.value = String(Math.round(M.run.ossoff));
   if (M.run && typeof M.run.harris === 'number') sim.controls.pHarris.value = String(Math.round(M.run.harris));
+  applyOverrides(sim);
   applyAnchor(sim);
   applyApproval(sim);
+}
+
+// overrides.json: run odds set by hand because a candidate's own announcement outranks the run markets
+// (AOC at 0 since 2026-12-08, running for the Senate). Applied after the run market, so a nightly fetch
+// can never put a declared non-runner back. index.html applies the same file on the page.
+const RUN_SLIDER = { aoc: 'pAoc', harris: 'pHarris', ossoff: 'pOssRev' };
+function readOverrides() {
+  const f = path.join(ROOT, 'overrides.json');
+  if (!fs.existsSync(f)) return {};
+  const O = JSON.parse(fs.readFileSync(f, 'utf8'));
+  Object.keys(O.run || {}).forEach(id => {
+    const o = O.run[id];
+    if (typeof o.value !== 'number' || o.value < 0 || o.value > 100) throw new Error('overrides.json run.' + id + ': value must be 0 to 100');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(o.date || '') || !o.reason) throw new Error('overrides.json run.' + id + ': needs a date and a reason');
+  });
+  return O.run || {};
+}
+function applyOverrides(sim) {
+  const R = readOverrides();
+  Object.keys(R).forEach(id => {
+    const sl = RUN_SLIDER[id];
+    if (sl) sim.controls[sl].value = String(R[id].value);
+    else { const c = sim.CANDS.find(x => x.id === id); if (c) c.run = R[id].value; }
+  });
+  return R;
 }
 
 // Nightly approval average sets the Trump approval lever's default, clamped to the slider range.
@@ -200,4 +226,4 @@ function fitAnchor(sim, target, opts) {
   return { mstr: out, distance: Math.round(err * 10) / 10 };
 }
 
-module.exports = { ROOT, load, fitAnchor, applyMarkets, applyAnchor, applyApproval, seedFrom, runMany, parseControls };
+module.exports = { ROOT, readOverrides, applyOverrides, load, fitAnchor, applyMarkets, applyAnchor, applyApproval, seedFrom, runMany, parseControls };

@@ -24,8 +24,19 @@ const target = {};
 // the target is the long-shot corrected blend (index.html longshot), the price the model anchors to
 const MA = sim.correctedBlend(M);
 ids.forEach(id => { target[id] = Math.max(0, MA[id] || 0); });
+// A non-runner at default settings (overrides.json, AOC since 2026-12-08) can never finish first, so her price is
+// not a target: the others' prices are rescaled to sum to the whole, the race the market prices without her. She
+// keeps her own price as her market strength for the what-if slider; index.html anchorBases leaves it out of the
+// market total while she is not running.
+const out = sim.zeroRunIds ? sim.zeroRunIds(sim.cfg()) : [];
+if (out.length) {
+  const kept = ids.filter(id => !out.includes(id)).reduce((t, id) => t + target[id], 0);
+  const all = ids.reduce((t, id) => t + target[id], 0);
+  ids.forEach(id => { target[id] = out.includes(id) ? 0 : target[id] * all / kept; });
+}
 
 const fit = core.fitAnchor(sim, target, { rounds: ROUNDS, runs: N, k: K, damp: DAMP, seed: core.seedFrom(M.date + ':anchor'), debug: !!process.env.DEBUG });
-const out = { date: M.date, rounds: ROUNDS, runs: N, distance: fit.distance, mstr: fit.mstr };
-fs.writeFileSync(OUT, JSON.stringify(out, null, 1) + '\n');
-console.log('anchor.json for ' + M.date + ': total variation distance from the blend ' + out.distance + ' points after ' + ROUNDS + ' rounds');
+out.forEach(id => { fit.mstr[id] = Math.round(Math.max(0, MA[id] || 0) * 1000) / 1000; });
+const result = { date: M.date, rounds: ROUNDS, runs: N, distance: fit.distance, nonRunners: out, mstr: fit.mstr };
+fs.writeFileSync(OUT, JSON.stringify(result, null, 1) + '\n');
+console.log('anchor.json for ' + M.date + ': total variation distance from the blend ' + result.distance + ' points after ' + ROUNDS + ' rounds');

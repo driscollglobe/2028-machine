@@ -1,0 +1,11 @@
+{
+ "run": {
+  "aoc": {
+   "value": 0,
+   "date": "2026-12-08",
+   "reason": "Ocasio-Cortez announced on X on 2026-12-08 that she is running for the U.S. Senate in 2028, with a formal launch in the new year. The run markets lag a candidate's own announcement, so her run odds are held at 0 whatever they say. The AOC runs slider defaults to 0 and stays usable as a what-if.",
+   "source": "Ocasio-Cortez on X, 2026-12-08",
+   "reader": "Alexandria Ocasio-Cortez is running for the Senate in 2028, so the model counts her out of the presidential race."
+  }
+ }
+}
