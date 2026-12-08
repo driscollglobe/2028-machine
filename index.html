@@ -527,7 +527,7 @@ h2.s{font-family:var(--sans);font-weight:800;font-size:30px;letter-spacing:-.03e
 <h2 class="s">Calls</h2>
 <div class="section" id="calls"><div class="shead"><span>Dated claims, graded nightly against the books and the model</span><span class="note" id="callRecord">loading</span></div><div id="callsBody" class="muted">Loading the calls.</div><div class="legend">A call resolves true the first day its condition holds and false at its deadline if it never does. Past calls cannot be edited; a build check enforces it. <a href="track.html#calls">Full ledger</a></div></div>
 
-<p class="foot">The 2028 Machine is a model built from one operator’s priors, not a forecast. The strengths are arguable on purpose; the value is in what moves the outcome, not the headline odds. Priors reviewed through <span id="priorsDate">Sept. 2026</span>. Market prices update nightly from Kalshi and Polymarket, and polls are pulled nightly from public aggregators. Reader brackets are anonymous and aggregated, and nothing identifies you. The Google News count feeds the name recognition adjustment and nothing else. Pool assignments and shares are operator priors, not measured voter data. The Driscoll Globe, political systems desk.</p>
+<p class="foot">The 2028 Machine is a model built from one operator’s priors, not a forecast. The strengths are arguable on purpose; the value is in what moves the outcome, not the headline odds. Priors reviewed through <span id="priorsDate">Sept. 2026</span>. Market prices update nightly from Kalshi and Polymarket, and polls are pulled nightly from public aggregators. Reader brackets are anonymous and aggregated, and nothing identifies you. Visits are counted with Cloudflare Web Analytics, which sets no cookies and does not identify visitors. The Google News count feeds the name recognition adjustment and nothing else. Pool assignments and shares are operator priors, not measured voter data. The Driscoll Globe, political systems desk.</p>
 <div class="modal-bg" id="modalBg" onclick="closeModal(event)">
  <div class="modal" id="modalBox" onclick="event.stopPropagation()">
   <button class="modal-x" onclick="closeModal()">×</button>
@@ -1901,5 +1901,6 @@ fetch('markets.json?v='+Date.now()).then(r=>r.ok?r.json():null).then(M=>{
  if(!DEF.painted&&!DEF.pending&&typeof queueFront==='function')queueFront();
 }).catch(()=>{});
 </script>
+<!-- Cloudflare Web Analytics: page counts with no cookies and nothing that identifies a visitor --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "45c845846a1a46f1a40c648d6e5b4943"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

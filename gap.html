@@ -114,5 +114,6 @@ function render(){
 }
 document.querySelectorAll('#tbl th[data-k]').forEach(th=>th.addEventListener('click',()=>{const k=th.dataset.k;if(sortKey===k)sortAsc=!sortAsc;else{sortKey=k;sortAsc=k==='name';}render();}));
 </script>
+<!-- Cloudflare Web Analytics: page counts with no cookies and nothing that identifies a visitor --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "45c845846a1a46f1a40c648d6e5b4943"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
