@@ -4,6 +4,8 @@
 //   node scripts/calls.js lock [git-ref]       fail if a past row's terms changed versus git-ref (default HEAD)
 // A call resolves true the first day its condition holds, and false at its deadline if it never held.
 // Rows with status "test" are examples: never graded, never counted, and free to edit or delete.
+// Status "void" (2026-12-08): Kevin withdrew the call because events made it moot. Its terms stay locked and
+// visible; resolved_date is the day it was voided and resolved_value says why. It never grades or counts.
 // Metrics: run.<id> (Kalshi run price), market.<id> (blend), kalshi.<id>, poly.<id>, model.<id>
 // (default run first place share), model.contested, gap.<id> (30-day poll average minus blend, from
 // default.json's gap block). A metric can also be the difference of two, written a-b, for example
@@ -68,7 +70,8 @@ function validate(r) {
   if (!OPS[r.operator]) errs.push('operator must be one of ' + Object.keys(OPS).join(' '));
   if (!isFinite(parseFloat(r.threshold))) errs.push('threshold not a number');
   if (!/^(run|market|kalshi|poly|model|gap)\.[a-z]+(-(run|market|kalshi|poly|model|gap)\.[a-z]+)?$/.test(r.metric)) errs.push('metric not recognized: ' + r.metric);
-  if (!['open', 'true', 'false', 'test'].includes(r.status)) errs.push('status must be open, true, false or test');
+  if (!['open', 'true', 'false', 'test', 'void'].includes(r.status)) errs.push('status must be open, true, false, test or void');
+  if (r.status === 'void' && (!/^\d{4}-\d{2}-\d{2}$/.test(r.resolved_date) || !r.resolved_value)) errs.push('a void call needs resolved_date and a reason in resolved_value');
   return errs.length ? r.id + ': ' + errs.join('; ') : null;
 }
 

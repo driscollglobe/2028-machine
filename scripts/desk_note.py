@@ -254,7 +254,7 @@ def build(today, M, D, prev, calls, note="", changes=None):
 
     # 6. calls graded today
     real = [r for r in calls if r.get("status") != "test"]
-    for r in [r for r in real if r.get("resolved_date") == today][:2]:
+    for r in [r for r in real if r.get("resolved_date") == today and r.get("status") in ("true", "false")][:2]:
         S.append((1, "One of our calls came due today. %s It was %s." % (r["text"].rstrip(".") + ".", "right" if r["status"] == "true" else "wrong")))
 
     # 7. races settled in the past week

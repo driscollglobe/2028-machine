@@ -98,3 +98,17 @@ test('difference metrics and the poll gap read from the nightly data', () => {
   C.grade(rows, { markets: { blend: { aoc: 27, ossoff: 26 } }, def: { gap: { harris: 9.9 } } }, '2026-12-01');
   assert.deepStrictEqual(rows.map(r => r.status), ['true', 'true']);
 });
+test('a void call is never graded or counted, and keeps its locked terms', () => {
+  const C = require('../scripts/calls');
+  const rows = C.parseCSV([C.HEAD.join(','),
+    'V,2026-09-01,Voided call,market.ossoff,>=,1,2026-10-01,void,2026-12-01,Events made it moot.',
+    'W,2026-09-01,Void with no reason,market.ossoff,>=,1,2026-10-01,void,,'].join('\n'));
+  assert.strictEqual(C.validate(rows[0]), null);
+  assert.match(C.validate(rows[1]), /void call needs/);
+  const g = C.grade(rows.slice(0, 1), { markets: { blend: { ossoff: 25 } }, def: {} }, '2026-12-08');
+  assert.deepStrictEqual(g, []);
+  assert.deepStrictEqual(C.record(rows.slice(0, 1)), { right: 0, graded: 0, open: 0 });
+  const edited = C.parseCSV(C.toCSV(rows.slice(0, 1)));
+  edited[0].threshold = '2';
+  assert.ok(C.lockViolations(rows.slice(0, 1), edited, '2026-12-08').length === 1);
+});

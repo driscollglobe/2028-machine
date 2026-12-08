@@ -110,7 +110,7 @@ fetch('calls.csv?v='+Date.now()).then(r=>r.ok?r.text():null).then(t=>{
  if(!t){document.getElementById('callRec').textContent='The calls ledger didn\u2019t load.';return;}
  const all=parseQuotedCSV(t),real=all.filter(r=>r.status!=='test');
  document.getElementById('callRec').textContent='Record: '+callRecord(real)+' · '+real.filter(r=>r.status==='open').length+' open';
- const res=r=>r.status==='open'?Math.max(0,callDaysLeft(r.deadline))+' days left':(r.status==='test'?'test, not counted':(r.status==='true'?'Right':'Wrong')+' on '+edDate(r.resolved_date)+(r.resolved_value!==''?' at '+r.resolved_value:''));
+ const res=r=>r.status==='void'?'Voided on '+edDate(r.resolved_date)+'. '+callEsc(r.resolved_value)+' Not counted':r.status==='open'?Math.max(0,callDaysLeft(r.deadline))+' days left':(r.status==='test'?'test, not counted':(r.status==='true'?'Right':'Wrong')+' on '+edDate(r.resolved_date)+(r.resolved_value!==''?' at '+r.resolved_value:''));
  document.getElementById('callTbl').innerHTML='<tr><th>Call</th><th>Made</th><th>Metric</th><th>Deadline</th><th>Result</th></tr>'+
   all.map(r=>'<tr><td>'+callEsc(r.text)+'</td><td>'+edDate(r.date_made)+'</td><td>'+callEsc(r.metric+' '+r.operator+' '+r.threshold)+'</td><td>'+edDate(r.deadline)+'</td><td>'+res(r)+'</td></tr>').join('');
 });
