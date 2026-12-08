@@ -21,6 +21,7 @@ function run(seed) {
   const M = snap('markets.json');
   core.applyMarkets(sim, M);
   sim.controls.pOssRev.value = '90'; // the page predates Ossoff's run odds coming from the run market (2026-11-09)
+  sim.controls.pAoc.value = String(Math.round(M.run.aoc)); // the page predates AOC's Senate run (overrides.json, 2026-12-08)
   core.applyAnchor(sim, snap('anchor.json'));
   sim.controls.pTrump.value = String(snap('approval.json').value);
   const C = sim.cfg();

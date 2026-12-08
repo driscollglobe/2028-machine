@@ -8,5 +8,10 @@
   "text": "Shawn Fain moved back to the Working Families pool, and Chris Murphy left the field, at 0.3 on the market with a 23 percent chance of running. Together they move a little support between Newsom and Ossoff.",
   "href": "changelog.html#2026-11-10",
   "link": "What changed"
+ },
+ "2026-12-08": {
+  "text": "Alexandria Ocasio-Cortez is running for the Senate in 2028, so the model now counts her out of the presidential race. Her support goes where the model already sends it when she stays out, mostly to Ro Khanna and Abdul El-Sayed.",
+  "href": "changelog.html#2026-12-08-aoc-senate",
+  "link": "What changed"
  }
 }
