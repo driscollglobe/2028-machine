@@ -37,8 +37,13 @@ function parseControls(html) {
 // inject: optional JS source run after the sim's declarations and before they are returned. The 2020
 // backtest uses it to swap the 2028 data (CANDS, POOLS, DELS, ...) for 2020 data in place, so the sim code
 // itself is never forked.
+// setSourcePatch: optional function applied to the index.html text before the sim core is extracted. Used only by
+// scripts/ablation.js to switch mechanisms off without editing index.html. Unset, load() behaves exactly as before.
+let SOURCE_PATCH = null;
+function setSourcePatch(f) { SOURCE_PATCH = typeof f === 'function' ? f : null; }
 function load(indexPath, inject) {
-  const html = fs.readFileSync(indexPath || path.join(ROOT, 'index.html'), 'utf8');
+  let html = fs.readFileSync(indexPath || path.join(ROOT, 'index.html'), 'utf8');
+  if (SOURCE_PATCH) html = SOURCE_PATCH(html);
   const scriptStart = html.indexOf('<script>');
   const scriptEnd = html.indexOf('</script>', scriptStart);
   if (scriptStart < 0 || scriptEnd < 0) throw new Error('index.html: inline script tag not found');
@@ -226,4 +231,4 @@ function fitAnchor(sim, target, opts) {
   return { mstr: out, distance: Math.round(err * 10) / 10 };
 }
 
-module.exports = { ROOT, readOverrides, applyOverrides, load, fitAnchor, applyMarkets, applyAnchor, applyApproval, seedFrom, runMany, parseControls };
+module.exports = { setSourcePatch, ROOT, readOverrides, applyOverrides, load, fitAnchor, applyMarkets, applyAnchor, applyApproval, seedFrom, runMany, parseControls };
