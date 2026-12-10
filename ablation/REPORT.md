@@ -2,7 +2,7 @@
 
 Phase 1 of PLAN-v2.md. Each version turns one v1 mechanism off and reruns the default forecast. index.html is not edited: scripts/ablation.js patches the sim in memory. Reproduce with `node scripts/ablation.js`.
 
-Every version runs 10 chunks of 5,000 simulations (50,000 total) on the same 10 seeds. Standard errors come from the spread across chunks, which includes the drawn priors. Versions that change the market path (B, C, D, E, F, I, K) get their market strengths refit the way the nightly job does, so the anchor still reproduces the market at 100. G, H, J and L reuse B's fit.
+Every version runs 10 chunks of 5,000 simulations (50,000 total) on the same 10 seeds. Standard errors come from the spread across chunks, which includes the drawn priors. Versions that change the market path (B, C, D, E, F, I, K, M) get their market strengths refit the way the nightly job does, so the anchor still reproduces the market at 100. G, H, J and L reuse B's fit.
 
 ## The versions
 
@@ -19,24 +19,25 @@ Every version runs 10 chunks of 5,000 simulations (50,000 total) on the same 10 
 | I | No momentum | 26.3 |
 | J | No market anchor (anchor at 0): the structural engine alone | 48.9 |
 | K | No environment levers: theme, lesson, approval, Black and Latino voter scenarios and darling at neutral | 24.3 |
+| M | Stripped: F, G and K together. No hand-set ratings, heirs, pools, crowding or environment levers | 12 |
 
 Distance is total variation distance in points: half the sum of absolute differences across the field. Zero means identical to the market.
 
 ## First place share, top ten in the live model
 
-| Candidate | A | B | C | D | E | F | G | H | I | J | K |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| Gavin Newsom | 13.7 | 23.5 | 27.3 | 28.2 | 24.6 | 33.3 | 7.8 | 19.2 | 20.7 | 26.6 | 28.3 |
-| Jon Ossoff | 23.7 | 20.6 | 20.2 | 26.0 | 23.9 | 23.6 | 15.9 | 20.6 | 21.6 | 15.5 | 25.0 |
-| Ro Khanna | 2.0 | 11.2 | 8.7 | 3.4 | 8.1 | 2.6 | 19.8 | 13.1 | 11.3 | 17.2 | 3.7 |
-| Abdul El-Sayed | 1.9 | 10.0 | 9.2 | 4.6 | 7.6 | 4.7 | 9.9 | 10.6 | 9.8 | 18.1 | 5.2 |
-| Kamala Harris | 7.6 | 8.5 | 8.2 | 10.9 | 9.7 | 10.4 | 5.7 | 6.7 | 7.5 | 6.6 | 10.4 |
-| Pete Buttigieg | 9.5 | 7.0 | 7.6 | 8.3 | 6.8 | 8.5 | 5.5 | 5.9 | 8.0 | 4.4 | 9.1 |
-| Josh Shapiro | 6.1 | 4.0 | 3.7 | 4.7 | 4.9 | 4.2 | 4.3 | 4.5 | 4.7 | 2.5 | 4.9 |
-| Raphael Warnock | 6.2 | 3.2 | 3.5 | 1.2 | 3.5 | 1.4 | 6.5 | 4.5 | 3.3 | 1.0 | 3.5 |
-| Bernie Sanders | 0.1 | 1.8 | 2.2 | 0.5 | 1.4 | 0.9 | 1.4 | 1.3 | 1.5 | 3.3 | 0.6 |
-| Andy Beshear | 4.3 | 1.6 | 1.9 | 1.9 | 1.8 | 1.9 | 4.5 | 2.2 | 1.9 | 0.5 | 1.4 |
-| Someone else | 12.5 | 4.0 | 3.1 | 5.4 | 3.1 | 4.1 | 6.0 | 5.2 | 4.0 | 1.5 | 3.6 |
+| Candidate | A | B | C | D | E | F | G | H | I | J | K | M |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Gavin Newsom | 13.7 | 23.5 | 27.3 | 28.2 | 24.6 | 33.3 | 7.8 | 19.2 | 20.7 | 26.6 | 28.3 | 13.0 |
+| Jon Ossoff | 23.7 | 20.6 | 20.2 | 26.0 | 23.9 | 23.6 | 15.9 | 20.6 | 21.6 | 15.5 | 25.0 | 21.7 |
+| Ro Khanna | 2.0 | 11.2 | 8.7 | 3.4 | 8.1 | 2.6 | 19.8 | 13.1 | 11.3 | 17.2 | 3.7 | 2.9 |
+| Abdul El-Sayed | 1.9 | 10.0 | 9.2 | 4.6 | 7.6 | 4.7 | 9.9 | 10.6 | 9.8 | 18.1 | 5.2 | 3.3 |
+| Kamala Harris | 7.6 | 8.5 | 8.2 | 10.9 | 9.7 | 10.4 | 5.7 | 6.7 | 7.5 | 6.6 | 10.4 | 7.9 |
+| Pete Buttigieg | 9.5 | 7.0 | 7.6 | 8.3 | 6.8 | 8.5 | 5.5 | 5.9 | 8.0 | 4.4 | 9.1 | 9.7 |
+| Josh Shapiro | 6.1 | 4.0 | 3.7 | 4.7 | 4.9 | 4.2 | 4.3 | 4.5 | 4.7 | 2.5 | 4.9 | 6.1 |
+| Raphael Warnock | 6.2 | 3.2 | 3.5 | 1.2 | 3.5 | 1.4 | 6.5 | 4.5 | 3.3 | 1.0 | 3.5 | 7.0 |
+| Bernie Sanders | 0.1 | 1.8 | 2.2 | 0.5 | 1.4 | 0.9 | 1.4 | 1.3 | 1.5 | 3.3 | 0.6 | 0.1 |
+| Andy Beshear | 4.3 | 1.6 | 1.9 | 1.9 | 1.8 | 1.9 | 4.5 | 2.2 | 1.9 | 0.5 | 1.4 | 6.2 |
+| Someone else | 12.5 | 4.0 | 3.1 | 5.4 | 3.1 | 4.1 | 6.0 | 5.2 | 4.0 | 1.5 | 3.6 | 5.2 |
 
 Standard error on B's shares: Gavin Newsom 0.37, Jon Ossoff 0.25, Ro Khanna 0.14, Abdul El-Sayed 0.41, Kamala Harris 0.18 points.
 
@@ -44,18 +45,35 @@ Standard error on B's shares: Gavin Newsom 0.37, Jon Ossoff 0.25, Ro Khanna 0.14
 
 Same seeds in both, so most noise cancels. A change bigger than about two standard errors is real.
 
-| Candidate | C | D | E | F | G | H | I | J | K |
-|---|---|---|---|---|---|---|---|---|---|
-| Gavin Newsom | +3.8 (0.6) | +4.7 (0.7) | +1.1 (0.5) | +9.8 (0.7) | -15.6 (0.4) | -4.3 (0.6) | -2.7 (0.5) | +3.1 (0.6) | +4.8 (0.5) |
-| Jon Ossoff | -0.5 (0.3) | +5.4 (0.5) | +3.3 (0.5) | +3.0 (0.7) | -4.8 (0.3) | 0.0 (0.6) | +0.9 (0.4) | -5.1 (0.6) | +4.4 (0.5) |
-| Ro Khanna | -2.4 (0.2) | -7.8 (0.2) | -3.0 (0.3) | -8.5 (0.2) | +8.7 (0.3) | +2.0 (0.4) | +0.1 (0.2) | +6.0 (0.4) | -7.4 (0.2) |
-| Abdul El-Sayed | -0.8 (0.5) | -5.4 (0.4) | -2.4 (0.4) | -5.3 (0.4) | -0.1 (0.5) | +0.5 (0.7) | -0.2 (0.4) | +8.1 (0.5) | -4.9 (0.4) |
-| Kamala Harris | -0.3 (0.3) | +2.5 (0.4) | +1.2 (0.3) | +1.9 (0.4) | -2.8 (0.3) | -1.7 (0.2) | -0.9 (0.3) | -1.9 (0.4) | +1.9 (0.4) |
-| Pete Buttigieg | +0.6 (0.3) | +1.3 (0.2) | -0.2 (0.3) | +1.5 (0.1) | -1.4 (0.2) | -1.1 (0.2) | +1.1 (0.2) | -2.6 (0.2) | +2.1 (0.2) |
-| Josh Shapiro | -0.3 (0.2) | +0.7 (0.2) | +0.9 (0.2) | +0.2 (0.1) | +0.3 (0.1) | +0.5 (0.1) | +0.7 (0.1) | -1.5 (0.1) | +0.9 (0.2) |
-| Raphael Warnock | +0.3 (0.2) | -2.0 (0.1) | +0.2 (0.1) | -1.9 (0.1) | +3.2 (0.2) | +1.2 (0.1) | +0.1 (0.1) | -2.3 (0.1) | +0.2 (0.1) |
-| Bernie Sanders | +0.4 (0.1) | -1.2 (0.1) | -0.3 (0.1) | -0.9 (0.1) | -0.4 (0.1) | -0.5 (0.1) | -0.3 (0.0) | +1.5 (0.1) | -1.2 (0.1) |
-| Andy Beshear | +0.3 (0.1) | +0.4 (0.1) | +0.2 (0.1) | +0.4 (0.1) | +3.0 (0.2) | +0.6 (0.1) | +0.4 (0.1) | -1.1 (0.1) | -0.2 (0.1) |
+| Candidate | C | D | E | F | G | H | I | J | K | M |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Gavin Newsom | +3.8 (0.6) | +4.7 (0.7) | +1.1 (0.5) | +9.8 (0.7) | -15.6 (0.4) | -4.3 (0.6) | -2.7 (0.5) | +3.1 (0.6) | +4.8 (0.5) | -10.5 (0.5) |
+| Jon Ossoff | -0.5 (0.3) | +5.4 (0.5) | +3.3 (0.5) | +3.0 (0.7) | -4.8 (0.3) | 0.0 (0.6) | +0.9 (0.4) | -5.1 (0.6) | +4.4 (0.5) | +1.1 (0.5) |
+| Ro Khanna | -2.4 (0.2) | -7.8 (0.2) | -3.0 (0.3) | -8.5 (0.2) | +8.7 (0.3) | +2.0 (0.4) | +0.1 (0.2) | +6.0 (0.4) | -7.4 (0.2) | -8.3 (0.2) |
+| Abdul El-Sayed | -0.8 (0.5) | -5.4 (0.4) | -2.4 (0.4) | -5.3 (0.4) | -0.1 (0.5) | +0.5 (0.7) | -0.2 (0.4) | +8.1 (0.5) | -4.9 (0.4) | -6.7 (0.4) |
+| Kamala Harris | -0.3 (0.3) | +2.5 (0.4) | +1.2 (0.3) | +1.9 (0.4) | -2.8 (0.3) | -1.7 (0.2) | -0.9 (0.3) | -1.9 (0.4) | +1.9 (0.4) | -0.5 (0.3) |
+| Pete Buttigieg | +0.6 (0.3) | +1.3 (0.2) | -0.2 (0.3) | +1.5 (0.1) | -1.4 (0.2) | -1.1 (0.2) | +1.1 (0.2) | -2.6 (0.2) | +2.1 (0.2) | +2.7 (0.2) |
+| Josh Shapiro | -0.3 (0.2) | +0.7 (0.2) | +0.9 (0.2) | +0.2 (0.1) | +0.3 (0.1) | +0.5 (0.1) | +0.7 (0.1) | -1.5 (0.1) | +0.9 (0.2) | +2.1 (0.2) |
+| Raphael Warnock | +0.3 (0.2) | -2.0 (0.1) | +0.2 (0.1) | -1.9 (0.1) | +3.2 (0.2) | +1.2 (0.1) | +0.1 (0.1) | -2.3 (0.1) | +0.2 (0.1) | +3.8 (0.2) |
+| Bernie Sanders | +0.4 (0.1) | -1.2 (0.1) | -0.3 (0.1) | -0.9 (0.1) | -0.4 (0.1) | -0.5 (0.1) | -0.3 (0.0) | +1.5 (0.1) | -1.2 (0.1) | -1.6 (0.0) |
+| Andy Beshear | +0.3 (0.1) | +0.4 (0.1) | +0.2 (0.1) | +0.4 (0.1) | +3.0 (0.2) | +0.6 (0.1) | +0.4 (0.1) | -1.1 (0.1) | -0.2 (0.1) | +4.6 (0.2) |
+
+## The stripped model (M)
+
+M removes every hand-set input in one go: base ratings (G), the theme table and other environment levers (K), preset heirs, pools and crowding (F). What is left is the market anchor, name ID and favorability, the calendar, momentum, delegates and the convention. Distance from markets alone: 12 points, against 30.3 for the live model.
+
+| Candidate | Markets (A) | Live (B) | Stripped (M) |
+|---|---|---|---|
+| Gavin Newsom | 13.7 | 23.5 | 13.0 |
+| Jon Ossoff | 23.7 | 20.6 | 21.7 |
+| Ro Khanna | 2.0 | 11.2 | 2.9 |
+| Abdul El-Sayed | 1.9 | 10.0 | 3.3 |
+| Kamala Harris | 7.6 | 8.5 | 7.9 |
+| Pete Buttigieg | 9.5 | 7.0 | 9.7 |
+| Josh Shapiro | 6.1 | 4.0 | 6.1 |
+| Raphael Warnock | 6.2 | 3.2 | 7.0 |
+| Bernie Sanders | 0.1 | 1.8 | 0.1 |
+| Andy Beshear | 4.3 | 1.6 | 6.2 |
 
 ## Where AOC's share goes: B vs. D
 
@@ -105,6 +123,7 @@ Top five levers by average swing in first place share, 1,000 matched seed pairs 
 | I | Affordability issue 6.10 | If AOC runs anyway 4.75 | Newsom scrutiny 3.82 | Iowa crashes the window 3.29 | AI is the issue 2.96 |
 | J | If AOC runs anyway 8.73 | Affordability issue 7.23 | Newsom scrutiny 4.66 | AI is the issue 3.56 | Trump approval high 3.04 |
 | K | Newsom scrutiny 5.48 | Iowa crashes the window 4.66 | Polls right on Harris 3.66 | Dropout transfer 3.27 | New Hampshire jumps the line 3.13 |
+| M | Iowa crashes the window 4.48 | Polls right on Harris 3.57 | New Hampshire jumps the line 3.33 | Newsom scrutiny 2.19 | If AOC runs anyway 1.72 |
 
 ## 2020 backtest by version
 
@@ -123,6 +142,7 @@ The 2028 sim on 2020 data as of 2019-12-01 (backtest-2020/), anchor 50, 20,000 r
 | I | 42.5 | 0.506 | 0.856 | Joe Biden 42.5, Elizabeth Warren 40.5, Pete Buttigieg 8.9 |
 | J | 47.1 | 0.499 | 0.753 | Joe Biden 47.1, Elizabeth Warren 46.6, Pete Buttigieg 3.6 |
 | K | 52.6 | 0.345 | 0.642 | Joe Biden 52.6, Elizabeth Warren 33.0, Pete Buttigieg 9.7 |
+| M | 15.4 | 0.856 | 1.871 | Elizabeth Warren 22.1, Bernie Sanders 20.8, Pete Buttigieg 19.6 |
 
 A here is the corrected PredictIt book on 2019-11-25.
 

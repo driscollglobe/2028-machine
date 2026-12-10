@@ -1396,6 +1396,151 @@
    },
    "fromA": 24.3
   },
+  "M": {
+   "label": "Stripped: F, G and K together. No hand-set ratings, heirs, pools, crowding or environment levers",
+   "mean": {
+    "newsom": 13,
+    "aoc": 0,
+    "harris": 7.9,
+    "sanders": 0.1,
+    "ossoff": 21.7,
+    "shapiro": 6.1,
+    "pete": 9.7,
+    "pritzker": 2.7,
+    "khanna": 2.9,
+    "kelly": 4,
+    "beshear": 6.2,
+    "rahm": 0.5,
+    "whitmer": 0.2,
+    "moore": 3.3,
+    "warnock": 7,
+    "talarico": 1.1,
+    "elsayed": 3.3,
+    "stewart": 0.3,
+    "fain": 0,
+    "walz": 0,
+    "booker": 3.9,
+    "gallego": 0.3,
+    "slotkin": 0.2,
+    "vanhollen": 0.3,
+    "other": 5.2
+   },
+   "se": {
+    "newsom": 0.27,
+    "aoc": 0,
+    "harris": 0.27,
+    "sanders": 0.02,
+    "ossoff": 0.39,
+    "shapiro": 0.17,
+    "pete": 0.21,
+    "pritzker": 0.14,
+    "khanna": 0.13,
+    "kelly": 0.16,
+    "beshear": 0.18,
+    "rahm": 0.03,
+    "whitmer": 0.03,
+    "moore": 0.12,
+    "warnock": 0.21,
+    "talarico": 0.05,
+    "elsayed": 0.16,
+    "stewart": 0.03,
+    "fain": 0.01,
+    "walz": 0,
+    "booker": 0.18,
+    "gallego": 0.03,
+    "slotkin": 0.03,
+    "vanhollen": 0.04,
+    "other": 0.22
+   },
+   "heatmap": [
+    {
+     "key": "Iowa crashes the window",
+     "avgSwing": 4.476923076923078,
+     "mover": "pete",
+     "mv": 23.599999999999998
+    },
+    {
+     "key": "Polls right on Harris",
+     "avgSwing": 3.5692307692307685,
+     "mover": "harris",
+     "mv": 25.3
+    },
+    {
+     "key": "New Hampshire jumps the line",
+     "avgSwing": 3.3307692307692305,
+     "mover": "pete",
+     "mv": 17.599999999999998
+    },
+    {
+     "key": "Newsom scrutiny",
+     "avgSwing": 2.192307692307692,
+     "mover": "newsom",
+     "mv": 17.299999999999997
+    },
+    {
+     "key": "If AOC runs anyway",
+     "avgSwing": 1.715384615384615,
+     "mover": "newsom",
+     "mv": 6.3
+    }
+   ],
+   "fitDistance": 3.5,
+   "diff": {
+    "newsom": -10.5,
+    "aoc": 0,
+    "harris": -0.5,
+    "sanders": -1.6,
+    "ossoff": 1.1,
+    "shapiro": 2.1,
+    "pete": 2.7,
+    "pritzker": 1.8,
+    "khanna": -8.3,
+    "kelly": 2.8,
+    "beshear": 4.6,
+    "rahm": 0.4,
+    "whitmer": 0.1,
+    "moore": 2.9,
+    "warnock": 3.8,
+    "talarico": 0.6,
+    "elsayed": -6.7,
+    "stewart": -0.3,
+    "fain": -0.5,
+    "walz": 0,
+    "booker": 3.7,
+    "gallego": 0.2,
+    "slotkin": 0.2,
+    "vanhollen": 0.3,
+    "other": 1.2
+   },
+   "diffSe": {
+    "newsom": 0.53,
+    "aoc": 0,
+    "harris": 0.32,
+    "sanders": 0.04,
+    "ossoff": 0.45,
+    "shapiro": 0.18,
+    "pete": 0.24,
+    "pritzker": 0.14,
+    "khanna": 0.21,
+    "kelly": 0.18,
+    "beshear": 0.17,
+    "rahm": 0.03,
+    "whitmer": 0.03,
+    "moore": 0.13,
+    "warnock": 0.2,
+    "talarico": 0.06,
+    "elsayed": 0.36,
+    "stewart": 0.03,
+    "fain": 0.04,
+    "walz": 0,
+    "booker": 0.18,
+    "gallego": 0.03,
+    "slotkin": 0.03,
+    "vanhollen": 0.04,
+    "other": 0.25
+   },
+   "fromA": 12
+  },
   "A": {
    "label": "Markets alone: long-shot corrected blend, non-runners removed",
    "mean": {
@@ -1807,6 +1952,25 @@
     [
      "Pete Buttigieg",
      9.7
+    ]
+   ]
+  },
+  "M": {
+   "biden": 15.4,
+   "brier": 0.856,
+   "logloss": 1.871,
+   "top": [
+    [
+     "Elizabeth Warren",
+     22.1
+    ],
+    [
+     "Bernie Sanders",
+     20.8
+    ],
+    [
+     "Pete Buttigieg",
+     19.6
     ]
    ]
   },

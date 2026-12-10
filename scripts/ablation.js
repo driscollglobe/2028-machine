@@ -47,7 +47,8 @@ const VERSIONS = [
   { key: 'H', label: 'No name ID adjustment', inject: I_NONID },
   { key: 'I', label: 'No momentum', inject: I_NOMOM, patches: P_MOM, refit: true },
   { key: 'J', label: 'No market anchor (anchor at 0): the structural engine alone', ctl: { pAnchor: '0' } },
-  { key: 'K', label: 'No environment levers: theme, lesson, approval, Black and Latino voter scenarios and darling at neutral', patches: P_ENV, ctl: ENV_CTL, refit: true }
+  { key: 'K', label: 'No environment levers: theme, lesson, approval, Black and Latino voter scenarios and darling at neutral', patches: P_ENV, ctl: ENV_CTL, refit: true },
+  { key: 'M', label: 'Stripped: F, G and K together. No hand-set ratings, heirs, pools, crowding or environment levers', inject: I_NOPOOLS + I_NOEDIT, patches: P_HEIRS.concat(P_ENV), ctl: Object.assign({ pCrowd: '0' }, ENV_CTL), refit: true }
 ];
 
 function patcher(patches) {
@@ -245,11 +246,11 @@ const json = JSON.parse(JSON.stringify(results));
 Object.keys(json).forEach(k => { delete json[k].per; });
 fs.writeFileSync(path.join(OUTDIR, 'results.json'), JSON.stringify({ date: M.date, chunks: CHUNKS, per: PER, results: json, backtest2020: BT, loc }, null, 1) + '\n');
 
-const keys = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K'];
+const keys = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'M'];
 const top = ids.filter(id => id !== 'other').sort((a, b) => results.B.mean[b] - results.B.mean[a]).slice(0, 10);
 let md = `# Ablation study, markets of ${M.date}\n\n`;
 md += `Phase 1 of PLAN-v2.md. Each version turns one v1 mechanism off and reruns the default forecast. index.html is not edited: scripts/ablation.js patches the sim in memory. Reproduce with \`node scripts/ablation.js\`.\n\n`;
-md += `Every version runs ${CHUNKS} chunks of ${PER.toLocaleString('en-US')} simulations (${(CHUNKS * PER).toLocaleString('en-US')} total) on the same ${CHUNKS} seeds. Standard errors come from the spread across chunks, which includes the drawn priors. Versions that change the market path (B, C, D, E, F, I, K) get their market strengths refit the way the nightly job does, so the anchor still reproduces the market at 100. G, H, J and L reuse B's fit.\n\n`;
+md += `Every version runs ${CHUNKS} chunks of ${PER.toLocaleString('en-US')} simulations (${(CHUNKS * PER).toLocaleString('en-US')} total) on the same ${CHUNKS} seeds. Standard errors come from the spread across chunks, which includes the drawn priors. Versions that change the market path (B, C, D, E, F, I, K, M) get their market strengths refit the way the nightly job does, so the anchor still reproduces the market at 100. G, H, J and L reuse B's fit.\n\n`;
 md += `## The versions\n\n| Version | What changes | Distance from markets alone |\n|---|---|---|\n`;
 keys.forEach(k => { md += `| ${k} | ${results[k].label} | ${results[k].fromA} |\n`; });
 md += `\nDistance is total variation distance in points: half the sum of absolute differences across the field. Zero means identical to the market.\n\n`;
@@ -260,6 +261,8 @@ md += `\nStandard error on B's shares: ` + top.slice(0, 5).map(id => nm(id) + ' 
 md += `## Change from B, with paired standard error\n\nSame seeds in both, so most noise cancels. A change bigger than about two standard errors is real.\n\n| Candidate | ` + keys.slice(2).join(' | ') + ` |\n|---|` + keys.slice(2).map(() => '---').join('|') + `|\n`;
 top.forEach(id => { md += `| ${nm(id)} | ` + keys.slice(2).map(k => { const d = results[k].diff[id], s = results[k].diffSe[id]; return (d > 0 ? '+' : '') + d.toFixed(1) + ' (' + s.toFixed(1) + ')'; }).join(' | ') + ` |\n`; });
 const heirs = ['sanders', 'khanna', 'elsayed', 'fain', 'stewart', 'warnock'].filter(id => ids.includes(id));
+md += `\n## The stripped model (M)\n\nM removes every hand-set input in one go: base ratings (G), the theme table and other environment levers (K), preset heirs, pools and crowding (F). What is left is the market anchor, name ID and favorability, the calendar, momentum, delegates and the convention. Distance from markets alone: ${results.M.fromA} points, against ${results.B.fromA} for the live model.\n\n| Candidate | Markets (A) | Live (B) | Stripped (M) |\n|---|---|---|---|\n`;
+top.forEach(id => { md += `| ${nm(id)} | ${(A[id] || 0).toFixed(1)} | ${results.B.mean[id].toFixed(1)} | ${results.M.mean[id].toFixed(1)} |\n`; });
 md += `\n## Where AOC's share goes: B vs. D\n\nAOC is out (overrides.json), so in B her seven base units go to her preset heirs. In D they go nowhere in particular: the field splits by strength. Warnock is shown because heirIfOut also triples him when Harris and Ossoff both stay out.\n\n| Candidate | B | D | Change |\n|---|---|---|---|\n`;
 heirs.forEach(id => { md += `| ${nm(id)} | ${results.B.mean[id].toFixed(1)} | ${results.D.mean[id].toFixed(1)} | ${(results.D.diff[id] > 0 ? '+' : '') + results.D.diff[id].toFixed(1)} (${results.D.diffSe[id].toFixed(1)}) |\n`; });
 md += `\n## How much of the forecast is Kevin's judgment (L)\n\nKevin's ratings are base strength, debate skill and the 1 to 10 attention score. L1 shuffles them at random among candidates. L2 keeps them but multiplies or divides each by up to about 2. ${LDRAWS} draws of ${LPER.toLocaleString('en-US')} simulations each.\n\n| Candidate | B | L1 mean | L1 10th to 90th | L2 mean | L2 10th to 90th |\n|---|---|---|---|---|---|\n`;
