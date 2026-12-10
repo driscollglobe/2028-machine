@@ -160,6 +160,16 @@ That is six new knobs, against v1's pools, heirs, crowding, leak, momentum and t
 3. **Second choices.** Few published crosstabs for 2028 so far. λ may need the 2020 Pew second-choice data as a prior.
 4. **Perceived ideology.** Which pollsters ask it for the 2028 field.
 
-## Decision for Kevin
+## Amendments, 2026-12-09
+
+Kevin approved this spec and chose to keep both early-results paths (awareness and viability). Three changes follow from his direction and from the first data pass (data/v2/README.md).
+
+**1. Two layers: a base model and an opinion layer.** The base model uses measured inputs only. No one's opinion is in it, Kevin's included. The opinion layer is a set of controls any reader can move: a strength multiplier per candidate (the r_i of Step 2), what the race is about (Step 5), who runs, and who endorses whom. "Kevin's read" is one saved preset of that layer, labeled as his. Readers can load it, change it, build their own and share it by link. The page always shows the base model and the reader's version side by side.
+
+**2. Consideration has two tiers.** The CNN poll separates "excited to support" from "would consider." Once Democrats know a candidate, 71 to 90 percent are open to them, so openness barely separates the field. Excitement among those aware runs from 0.15 to 0.44 and does. Step 2 therefore carries two measured numbers per candidate: e_i (excited among aware) and o_i (open among aware). A candidate's support draws on excited voters first and on merely open voters at a discount d, one new parameter, set from how first-choice polls line up with the two tiers.
+
+**3. Segment support is measured where it exists.** The same poll publishes each candidate's numbers by race, education, age and ideology. Where a candidate has a measured value for a segment, U_is uses it directly. The ideology-distance fit of Step 4 is the fallback for candidates and segments with no crosstab, and the tool for moving support when the environment changes. This removes most of the need for perceived-ideology scores.
+
+## Decision for Kevin (answered 2026-12-09: keep both)
 
 The v1 momentum multiplier is gone, as decided. Early results still matter through awareness (g) and viability (γ). A primary model with no path from Iowa or South Carolina results to later states would have missed Biden in 2020. Both paths are switchable, and the ablation will measure them. If you want them out entirely, say so and they go.
