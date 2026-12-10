@@ -20,11 +20,11 @@ const BT_RUNS = +(process.env.BT_RUNS || 20000);
 const M = JSON.parse(fs.readFileSync(path.join(ROOT, 'markets.json'), 'utf8'));
 
 // ---------- the switches ----------
+// The preset heirs were removed from index.html on 2026-12-09 (branch drop-heirs), after this study's report was
+// written against commit 32774ec. What is left to switch off is the AOC endorsement what-if.
 const P_HEIRS = [
   ['const AOC_POOL=7, AOC_HEIRS=', 'const AOC_POOL=0, AOC_HEIRS='],
-  ['AOC_IN_MULT={sanders:0.5,khanna:0.3,elsayed:0.6,fain:0.4,stewart:1}', 'AOC_IN_MULT={sanders:1,khanna:1,elsayed:1,fain:1,stewart:1}'],
-  ['if(AOC_HEIRS.includes(mode)&&inRace[mode])endorse=mode;', ''],
-  ['if(c.heirIfOut&&c.heirIfOut.ids.every(k=>!inRace[k]))b*=c.heirIfOut.mult;', '']
+  ['if(AOC_HEIRS.includes(mode)&&inRace[mode])endorse=mode;', '']
 ];
 const P_MOM = [['else if(x.s<0.08)mom[x.k]=Math.max(0.4,mom[x.k]*0.88);', '']];
 const P_ENV = [

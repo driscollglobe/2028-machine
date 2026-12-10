@@ -1,5 +1,7 @@
 # Ablation study, markets of 2026-12-09
 
+**This report was run on the model at commit 32774ec, before the preset heirs were removed from the live model on 2026-12-09.** Rerunning the script now gives different numbers for B and makes D nearly a no-op.
+
 Phase 1 of PLAN-v2.md. Each version turns one v1 mechanism off and reruns the default forecast. index.html is not edited: scripts/ablation.js patches the sim in memory. Reproduce with `node scripts/ablation.js`.
 
 Every version runs 10 chunks of 5,000 simulations (50,000 total) on the same 10 seeds. Standard errors come from the spread across chunks, which includes the drawn priors. Versions that change the market path (B, C, D, E, F, I, K, M) get their market strengths refit the way the nightly job does, so the anchor still reproduces the market at 100. G, H, J and L reuse B's fit.

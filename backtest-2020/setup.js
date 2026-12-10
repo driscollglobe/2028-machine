@@ -71,11 +71,10 @@ HM_LEVERS.length = 0;
 ].forEach(l => HM_LEVERS.push(l));
 `;
 
-// 2028-only rules that name real 2020 candidates. CONTROLS sets pAoc to 100 so the "AOC stays out" boost to the
-// unnamed field stays off, but that also fired AOC_IN_MULT every run: Sanders at half strength. pHarris 0 fired
-// Pete's x1.15 for a 2028 field without Harris. Both are switched off for 2020 here; index.html is unchanged.
+// 2028-only rules that name real 2020 candidates. pHarris 0 fired Pete's x1.15 for a 2028 field without Harris,
+// so it is switched off for 2020 here; index.html is unchanged. (Until 2026-12-09 pAoc 100 also fired
+// AOC_IN_MULT every run, Sanders at half strength. That rule has since been removed from the model itself.)
 const P2028_ONLY = [
-  ['AOC_IN_MULT={sanders:0.5,khanna:0.3,elsayed:0.6,fain:0.4,stewart:1}', 'AOC_IN_MULT={sanders:1,khanna:1,elsayed:1,fain:1,stewart:1}'],
   ['const AOC_POOL=7, AOC_HEIRS=', 'const AOC_POOL=0, AOC_HEIRS='],
   ["if(c.id==='pete')b*=harris?0.8:1.15;", '']
 ];
