@@ -71,9 +71,25 @@ HM_LEVERS.length = 0;
 ].forEach(l => HM_LEVERS.push(l));
 `;
 
+// 2028-only rules that name real 2020 candidates. CONTROLS sets pAoc to 100 so the "AOC stays out" boost to the
+// unnamed field stays off, but that also fired AOC_IN_MULT every run: Sanders at half strength. pHarris 0 fired
+// Pete's x1.15 for a 2028 field without Harris. Both are switched off for 2020 here; index.html is unchanged.
+const P2028_ONLY = [
+  ['AOC_IN_MULT={sanders:0.5,khanna:0.3,elsayed:0.6,fain:0.4,stewart:1}', 'AOC_IN_MULT={sanders:1,khanna:1,elsayed:1,fain:1,stewart:1}'],
+  ['const AOC_POOL=7, AOC_HEIRS=', 'const AOC_POOL=0, AOC_HEIRS='],
+  ["if(c.id==='pete')b*=harris?0.8:1.15;", '']
+];
+function patch2020(html) {
+  P2028_ONLY.forEach(([a, b]) => {
+    if (html.split(a).length - 1 !== 1) throw new Error('backtest 2020 patch did not match once: ' + a);
+    html = html.replace(a, b);
+  });
+  return html;
+}
+
 // extra: JS run after the 2020 swap, for the revert experiments in flip.js
 function fresh(extra) {
-  const sim = core.load(path.join(HERE, '..', 'index.html'), INJECT + (extra || ''));
+  const sim = core.load(path.join(HERE, '..', 'index.html'), INJECT + (extra || ''), patch2020);
   Object.entries(P.CONTROLS).forEach(([k, v]) => { sim.controls[k].value = v; });
   return sim;
 }

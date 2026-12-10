@@ -41,9 +41,12 @@ function parseControls(html) {
 // scripts/ablation.js to switch mechanisms off without editing index.html. Unset, load() behaves exactly as before.
 let SOURCE_PATCH = null;
 function setSourcePatch(f) { SOURCE_PATCH = typeof f === 'function' ? f : null; }
-function load(indexPath, inject) {
+// localPatch: optional function applied after any global patch, for one load only. The 2020 backtest uses it to
+// switch off 2028-only rules that would otherwise act on real 2020 candidates.
+function load(indexPath, inject, localPatch) {
   let html = fs.readFileSync(indexPath || path.join(ROOT, 'index.html'), 'utf8');
   if (SOURCE_PATCH) html = SOURCE_PATCH(html);
+  if (typeof localPatch === 'function') html = localPatch(html);
   const scriptStart = html.indexOf('<script>');
   const scriptEnd = html.indexOf('</script>', scriptStart);
   if (scriptStart < 0 || scriptEnd < 0) throw new Error('index.html: inline script tag not found');
