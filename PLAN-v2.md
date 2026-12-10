@@ -6,7 +6,15 @@ v2 replaces the voter-behavior layer: pools, preset heirs, lane crowding and the
 
 The goal: simpler to explain, harder to manipulate and able to surprise Kevin. Every mechanism needs a defensible purpose. If the ablation shows a mechanism adds nothing, it goes.
 
-One phase per PR, in order. Phases 0 and 1 are approved. Phase 2 onward gets revised after Phase 1 results.
+One phase per PR, in order.
+
+## Status and decisions (2026-12-09)
+
+* Phase 0: done on branch v1-stale-copy. Wording approved by Kevin.
+* Phase 1: done on branch ablation. Results in ablation/REPORT.md.
+* 2020 backtest leak (pAoc 100 fired AOC_IN_MULT; pHarris 0 fired Pete's x1.15): fixed on branch backtest-aoc-leak.
+* Phase 3 spec: written in docs/SPEC.md on branch v2-spec. Waiting for Kevin's approval.
+* Kevin's v2 decisions after the ablation: drop preset heirs, pools, lane crowding and the momentum multiplier. Base ratings and the theme table become an optional "Kevin's read" layer, off by default. No style axis in this version.
 
 ## Ground rules
 
@@ -62,25 +70,21 @@ Done when REPORT.md exists and all versions run from one command.
 
 ## Phase 2: v2 inputs (slug: v2-inputs)
 
-Revise after Phase 1. Data files, each with a source URL per row and a `kind` column: market, poll or kevin.
+Data files, each with a source URL per row and a `kind` column: market, poll or kevin. docs/SPEC.md says where each one enters.
 
 * **nameid.csv** (exists): heard_of and net_fav_dem.
-* **consideration.csv** (new): share of Democrats who know the candidate and would consider voting for them. Pull from YouGov, Morning Consult or Echelon where published.
-* **Favorability to consideration mapping.** Net favorability runs from negative to positive. Consideration is a probability. They are not interchangeable. Fit a mapping from candidates that have both measures. Where only favorability exists, use the mapping and widen the uncertainty.
-* **secondchoice.csv** (new): every published second-choice crosstab for the 2028 field.
-* **ideology.csv** (new): measured where possible (Voteview first dimension for current and former members of Congress). Kevin scores governors and others, tagged kevin.
-* **style.csv** (new): Kevin's own style axis. Build the file and the rubric Kevin picks, leave scores blank and ask him to fill them.
-* **segments.csv** (new): 20 to 40 weighted voter segments by measured traits (age, race, education, self-described ideology), with shares from a published survey of Democratic primary voters. Each segment holds a distribution of preferences (mean and spread on ideology and style), never a single point. No segment has a political identity.
+* **consideration.csv** (new): share of Democrats who know the candidate and would consider voting for them. YouGov, Morning Consult or Echelon where published.
+* **Favorability to consideration mapping:** a logistic fit on candidates with both measures (SPEC Step 2). Report the fit and its error.
+* **secondchoice.csv** (new): every published second-choice crosstab for the 2028 field. Add Pew's January 2020 second choices as a fallback for calibrating rigidity.
+* **ideology.csv** (new): perceived ideology from polls that ask how liberal each candidate is. Voteview first dimension for members of Congress with no poll. Kevin's read last, tagged kevin.
+* **segments.csv** (new): 20 to 40 voter segments by measured traits (age, race, education, self-described ideology), with shares and an ideology mean and spread per segment from a published survey of Democratic primary voters. No segment has a political identity.
+* **state_segments.csv** (new): segment weights by early state and Super Tuesday, from 2020 Democratic primary exit polls. Replaces v1's hand-set state fit table.
+* **kevin_read.csv** (new): Kevin's v1 base ratings and theme fits, carried over for the optional layer.
+* **Candidate abilities:** recognition growth k_i fitted from attention.csv against nameid.csv (building on scripts/fit_nameid.js), and the conversion slope from repeated polls. Both shrunk toward the field average where data is weak.
 
-Three candidate abilities, kept separate:
+No style axis in this version.
 
-1. **Attention.** How much news and social attention the candidate generates. Measured from attention.csv.
-2. **Recognition growth.** How fast attention turns into name ID. Fit from attention.csv and nameid.csv over time, building on scripts/fit_nameid.js.
-3. **Conversion.** Whether consideration among aware voters rises or falls as more voters learn who the candidate is. Fit from repeated polls of the same candidate.
-
-Data for 2 and 3 is thin. Estimate each with its uncertainty. Shrink toward the field average where data is weak. Print the estimates beside Kevin's 1 to 10 attention scores. Kevin decides whether his scores remain in the model at all.
-
-Done when every v2 input loads from a file and the page can tag each one Market, Polls or Kevin's read.
+Done when every input loads from a file, every row has a source, and a short note lists which candidates lack consideration, ideology or second-choice data.
 
 ## Phase 3: mathematical specification (slug: v2-spec)
 
@@ -92,11 +96,11 @@ No code. Write docs/SPEC.md before any engine work. It must show:
 * **No double counting in support.** Measured consideration already reflects ideology, style, favorability and viability. So fit sets the starting point only through consideration. Fit acts only on changes: environment shifts, new voters learning about a candidate and dropouts.
 * How dropouts work: each segment's voters re-pick among remaining candidates by the same formula. A rigidity setting controls how much ideology distance matters, calibrated against secondchoice.csv.
 
-Kevin approves SPEC.md before Phase 4 starts.
+Status: written. Kevin approves SPEC.md before Phase 4 starts.
 
 ## Phase 4: v2 engine (slug: v2-engine)
 
-scripts/simcore_v2.js and v2/index.html, built exactly to SPEC.md. Reuse the calendar, delegate, convention and clock code from v1. No pools, no preset heirs, no crowding constant, no leak constant.
+scripts/simcore_v2.js and v2/index.html, built exactly to SPEC.md. Reuse the calendar, delegate, convention and clock code from v1. No pools, no preset heirs, no crowding constant, no leak constant, no momentum multiplier. Kevin's read is a toggle, off by default. Every SPEC parameter has an on/off switch so the Phase 1 ablation can run on v2.
 
 Analytical outputs, computed for every candidate:
 * **Growth potential:** how much support could rise as more voters learn who they are.
