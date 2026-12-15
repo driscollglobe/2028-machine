@@ -136,6 +136,10 @@ def scrape():
             src = r[cols[0]]
             if not isinstance(src, str) or not src.strip():
                 continue
+            # an open-ended question (name anyone, no list) is not comparable with the candidate-list ballots the
+            # average uses, and pollsters who ask both get two rows for one sample; keep only the list version
+            if any("open-ended" in str(v).lower() for v in r.values):
+                continue
             dates = parse_dates(r[date_col]) if date_col else None
             if not dates:
                 continue
