@@ -31,6 +31,7 @@ from fetch_markets import IDS, NAME_TO_ID, map_name, today_str  # noqa: E402
 
 URL = "https://en.wikipedia.org/wiki/Nationwide_opinion_polling_for_the_2028_Democratic_Party_presidential_primaries"
 OUT = "polls.csv"
+CORRECTIONS = "poll_corrections.json"
 WINDOW_DAYS = 30
 MIN_POLLS = 3
 HEAD = ["pollster", "sponsor", "field_start", "field_end", "sample", "population", "geography"] + IDS
@@ -192,10 +193,27 @@ def fmt(v):
     return str(v)
 
 
+def apply_corrections(rows, fixes):
+    """poll_corrections.json: numbers checked against a pollster's own release that Wikipedia has wrong or
+    missing. Matched on pollster and last field day; applied on every scrape so the nightly cannot undo them."""
+    for fx in fixes:
+        hit = [r for r in rows if r["pollster"] == fx["pollster"] and r["field_end"] == fx["field_end"]]
+        if len(hit) != 1:
+            warn("poll correction for %s %s matched %d rows, skipped" % (fx["pollster"], fx["field_end"], len(hit)))
+            continue
+        for cid, v in fx["set"].items():
+            if cid not in IDS:
+                raise ValueError("poll_corrections.json: unknown candidate " + cid)
+            hit[0][cid] = v
+
+
 def main():
     today = datetime.strptime(today_str(), "%Y-%m-%d").date()
     try:
         rows = scrape()
+        if os.path.exists(CORRECTIONS):
+            with open(CORRECTIONS) as f:
+                apply_corrections(rows, json.load(f))
     except Exception as e:  # keep the last good file on any scrape failure
         warn("scrape failed, keeping the last good polls.csv: %r" % (e,))
         return
